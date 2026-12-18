@@ -21,9 +21,10 @@
 | `NinebotDebugTests/ExtensionProtocolsTests.swift` | 车型 SN 前缀匹配与 `2PDA` 不自动切换、`NBNavi*` 过滤、DIS 224B 严格 4KB Flash 扇区对齐、`0xF0`/`0xF1`/`0xF4`/`0xF5`/`0xF7` 协议编解码、Wi-Fi TCP 明文帧校验和 | 同上 | 通过（6/6） |
 | `NinebotDebugTests/PollerAndEtaTests.swift` | `PowerDiagnosticPoller` 单并发轮询与暂停、`EtaEstimator` 0.82/0.18 EMA 估算与格式化、`DiagnosticLogStore`（`SwiftyBeaver`）日志缓冲上限与顺序 | 同上 | 通过（3/3） |
 | `NinebotDebugTests/VersionCheckerAndThrottleTests.swift` | `version.json` 解析、字面量布尔 `fd` 强校验（拒绝 `"true"`/`1`/空内容）、强制更新、非 HTTPS 链接拦截、7 天缓存过期、`0xF2`/`0xF3` 油门协议边界与 11 位贡献者列表 | 同上 | 通过（4/4） |
+| `NinebotDebugTests/ManualWifiHotspotTests.swift` | `TftTransportMode` 三通道语义（`.wifiManual`/`.wifiAuto`/`.ble`）、`ManualWifiHotspotPrompt` 有密/开放热点格式化、错误分类（`hotspotJoinFailed` 自动切手动引导页、`tcpFailed` 保留凭证支持手动重试、无凭证仅回退 BLE）、`autoJoinHotspot: false` 入口空 SSID/空固件校验与取消清理 | 同上 | 通过（5/5） |
 | 产物与无残余检查 | 校验 `NinebotDebug.app` 含 `Assets.car` (2.5M) 与全部 37 个 `Firmware/*.bin`；校验 `project.pbxproj`、`.gitignore` 与源码无任何 `Package.swift` / `SwiftPackage` / `NinebotCore` 残余 | `ls` / `grep` 校验 + 编译告警统计 | 通过（零编译告警、零 SwiftPM 残余、37 个固件资源完整打包） |
 
-> 合计：`xcodebuild -workspace NinebotDebug.xcworkspace ... test` **20 / 20 全部通过（13.14s，零编译告警，`** TEST SUCCEEDED **`）**。涉及实体 iPhone 蓝牙射频、系统 Wi-Fi 热点弹窗及实车交互的场景在下表标记为「人工」。
+> 合计：`xcodebuild -workspace NinebotDebug.xcworkspace ... test` **25 / 25 全部通过（12.50s，零编译告警，`** TEST SUCCEEDED **`）**。涉及实体 iPhone 蓝牙射频、系统 Wi-Fi 热点切换及实车交互的场景在下表标记为「人工」。
 
 ---
 
@@ -40,7 +41,8 @@
 | TC-01 | P0 | 主流程 | 品牌开屏、远程公告 5 秒解锁与免责声明流 | 冷启动 App（联网与断网分别验证） | 1. 启动 App 观察 `AppIconEye` 淡入动画<br>2. 若远端 `fd == true`，观察寻犬公告弹窗及倒计时按钮<br>3. 确认 2.9.0 更新公告与免责声明 | 5 秒内关闭按钮置灰禁用，5 秒后变为“我已看到，继续使用”可点击；断网时 7 天内命中本地缓存，无缓存直接正常进入主页面 | 自动（解析/缓存）+ 人工（UI） |
 | TC-02 | P0 | 主流程 | CoreBluetooth 扫描过滤、自动选型、首次配对与 Keychain 重连 | iPhone 真机开启蓝牙，车辆通电距离 < 2m | 1. 点击“扫描车辆”并连接目标车<br>2. 点击“配对认证”并在 60 秒内按下车端按键<br>3. 断开后再次连接 | `NBNavi*` 自动过滤；`0WDA`/`4LDA`/`36DC`/`36DB`/`0MDA` 自动切换车型方案；首次配对密钥经 CocoaPods `KeychainAccess` 存入 Keychain，二次连接自动登录 | 人工 |
 | TC-03 | P0 | 主流程 | DIS 自适应 224B/128B 刷写与强制二次确认 | 已完成 BLE 认证，展开“原厂恢复”或“其他固件” | 1. 点击推荐 DIS 固件行<br>2. 核对一级确认弹窗文件/SHA-256 信息后点下一步<br>3. 确认二级弹窗 | 写入期间屏幕常亮，底部显示 5pt 绯红进度条与动态 EMA 剩余时间；`maxWrite >= 237` 走 224B 4KB 扇区对齐模式，否则走 128B；完成后 `IAP CRC` 通过并发送 `IAP RESET` | 自动（分包/校验）+ 人工（实车） |
-| TC-04 | P0 | 主流程 | TFT Wi-Fi P2P 高速刷写与失败一键降级 BLE | 含 `HotspotConfiguration` 证书真机安装，已 BLE 认证 | 1. 点击 TFT 固件并选择“Wi-Fi P2P 高速写入”<br>2. 分别测试热点弹窗点“加入”与点“取消” | 点“加入”后通过 `NWConnection(.wifi)` 连接 `192.168.1.1:16868` 完成 128 包窗口刷写；取消或车机不支持时弹窗提示原因，点击“改用蓝牙写入”无缝切入 BLE `trans_mode=5` | 自动（帧校验）+ 人工（实车） |
+| TC-04 | P0 | 主流程 | TFT Wi-Fi P2P 手动连热点高速刷写（免 Hotspot Configuration 权限） | 免费 Apple ID 签名（已移除 `Hotspot Configuration`），已 BLE 认证 | 1. 点击 TFT 固件，选择“Wi-Fi 高速写入（手动连热点 · 推荐）”并完成二次确认<br>2. 在 `ManualWifiHotspotSheet` 点击复制密码、点击“打开系统设置”手动连接车机 SSID<br>3. 切回 App 点击“已连接热点，开始高速写入” | BLE 读出车机 `SSID`/`密码`/`192.168.1.1:16868` 并完整展示；点开始后跳过 `NEHotspotConfigurationManager`，直接经 `NWConnection(.wifi)` 以 128 包滑动窗口高速写入并发送 `IAP RESET` | 自动（状态机/模型）+ 人工（实车） |
+| TC-04b | P1 | 异常/容错 | 自动加入热点失败无缝转手动引导 + TCP 失败重试 / 回退蓝牙 | 未启用 `Hotspot Configuration` 时选“自动加入热点”；或未连上热点直接点“开始高速写入” | 1. 选“Wi-Fi 高速写入（自动加入热点）”观察权限报错后的跳转<br>2. 故意不连车机热点直接点“已连接热点，开始高速写入”<br>3. 在失败弹窗分别测试“手动连热点重试 Wi-Fi”与“改用蓝牙写入” | 自动加入失败时不卡死，自动弹出带黄色提示横幅与已读取凭证的 `ManualWifiHotspotSheet`；TCP 失败后弹窗提供“手动连热点重试 Wi-Fi”（无需重读 BLE）和“改用蓝牙写入”无缝切入 BLE `trans_mode=5` | 自动（状态机）+ 人工（实车） |
 | TC-05 | P1 | 边界/状态组合 | 自绘 HSV 调色盘（P 档/行车灯）5 模式与双色自动避重 | `MZMIX2024` 已认证，进入“P 档灯”或“行车灯”全屏编辑页 | 1. 拖动 2D 饱和度/明度色域与底部色相条<br>2. 手动输入 6 位 HEX（如 `27B8FF`）及非法字符<br>3. 依次切换常亮/爆闪/呼吸/交替/彩虹 5 模式 | 色块预览与 HEX 双向同步，非法字符被过滤；爆闪显示 1–10 Hz 滑杆；交替自动确保颜色2与颜色1不撞色并展示双调色盘；彩虹隐藏调色盘；行车灯页显示“功率触发灯效 >”入口 | 人工 |
 | TC-06 | P1 | 主流程 | 功率动画（`0xF5`）与功率诊断（`0xF4`）实时轮询与老化检测 | `MZMIX2024` 刷入灯效 v14 并完成认证 | 1. 在行车灯页点“功率触发灯效”进入功率动画页<br>2. 调整阈值与模式后点“应用设置”，再点“更多选项 -> 重新学习峰值”<br>3. 打开“功率诊断”点“开始读取”并模拟 2.5s 无新包 | 写入/清除峰值前先排空在途轮询避免 BLE 冲突，回执一致后自动恢复轮询；超过 2.5 秒无新回执时大号读数自动置为 `—` 并提示“等待更新” | 自动（协议/轮询）+ 人工（实车） |
 | TC-07 | P1 | 主流程 | 25 km/h RAM 显示开关（`0xF7 v2`）与 MZ3 30 速度软开关（`0xFE`） | 分别连接对应车型并认证 | 1. MZMIX2024 点击“修复仪表25显示漏洞”切换开启/关闭<br>2. MZ3 30 切换“解锁实际速度显示”开关 | `0xF7` 写入后执行第二次独立回读确认，一致才更新状态；`0xFE` 写后延迟 150ms 回读校验 `0x5A01`/`0x5A00` 并更新状态文案 | 自动（协议）+ 人工（实车） |
@@ -70,3 +72,4 @@
 | 2026-12-17 | 初版测试用例（覆盖 `NinebotDebug_iOS` 工程创建、GitHub 开源库集成、16 项 XCTest 与 Xcode iOS Simulator 构建验证） |
 | 2026-12-18 | 补全全部剩余功能与高保真深色 UI 还原（开屏/远程公告、自绘 HSV 调色盘、功率动画 `0xF5`、功率诊断 `0xF4`、25 km/h 开关、油门协议 `0xF2/0xF3`、11 位贡献者页、品牌图标资源），单元测试增至 20/20 全部通过 |
 | 2026-12-18 | 架构切换为纯 CocoaPods（移除 `Package.swift` / `NinebotCore`，新增 `Podfile` + `NinebotDebug.xcworkspace` + 原生 `NinebotDebugTests` Target，以 `SwiftyBeaver 2.1.1` 替代 `swift-log`，保留 `KeychainAccess 4.2.2` 与 `ZIPFoundation 0.9.21`），零告警编译且 `xcodebuild test` 20/20 全部通过 |
+| 2026-12-18 | 新增 TFT Wi-Fi P2P 手动连热点高速写入模式（`TftTransportMode.wifiManual` + `ManualWifiHotspotSheet` + 自动加入失败无缝降级手动引导 + TCP 失败重试），免费 Apple ID 无需 `Hotspot Configuration` 权限即可全速 Wi-Fi 刷写 TFT；新增 5 项 `ManualWifiHotspotTests`，总计 25/25 全部通过（零编译告警） |
