@@ -65,7 +65,7 @@ struct FirmwareView: View {
                             badgeColor: AppTheme.accent,
                             isDisabled: !canFlash
                         ) {
-                            session.requestBuiltInFlash(lightingV14, preferWifi: false)
+                            session.requestBuiltInFlash(lightingV14, tftTransport: .ble)
                         }
                     }
                     .padding(.bottom, 6)
@@ -84,7 +84,7 @@ struct FirmwareView: View {
                                     badgeColor: .blue,
                                     isDisabled: !canFlash
                                 ) {
-                                    session.requestBuiltInFlash(disStock, preferWifi: false)
+                                    session.requestBuiltInFlash(disStock, tftTransport: .ble)
                                 }
                             }
 
@@ -137,7 +137,7 @@ struct FirmwareView: View {
                                         if asset.targetBoard == .tft {
                                             pendingTftTransportAsset = asset
                                         } else {
-                                            session.requestBuiltInFlash(asset, preferWifi: false)
+                                            session.requestBuiltInFlash(asset, tftTransport: .ble)
                                         }
                                     }
                                 }
@@ -168,7 +168,7 @@ struct FirmwareView: View {
                                     accent: true,
                                     isDisabled: !canFlash || session.customDisData == nil
                                 ) {
-                                    session.requestCustomFlash(board: .dis, preferWifi: false)
+                                    session.requestCustomFlash(board: .dis, tftTransport: .ble)
                                 }
                             }
 
@@ -263,11 +263,14 @@ struct FirmwareView: View {
             titleVisibility: .visible
         ) {
             if let asset = pendingTftTransportAsset {
-                Button("Wi-Fi P2P 高速写入（推荐，失败可回退蓝牙）") {
-                    session.requestBuiltInFlash(asset, preferWifi: true)
+                Button("Wi-Fi 高速写入（手动连热点 · 推荐）") {
+                    session.requestBuiltInFlash(asset, tftTransport: .wifiManual)
+                }
+                Button("Wi-Fi 高速写入（自动加入热点）") {
+                    session.requestBuiltInFlash(asset, tftTransport: .wifiAuto)
                 }
                 Button("蓝牙 BLE 兼容写入（trans_mode=5）") {
-                    session.requestBuiltInFlash(asset, preferWifi: false)
+                    session.requestBuiltInFlash(asset, tftTransport: .ble)
                 }
             }
             Button("取消", role: .cancel) {}
@@ -277,11 +280,14 @@ struct FirmwareView: View {
             isPresented: $showCustomTftTransportDialog,
             titleVisibility: .visible
         ) {
-            Button("Wi-Fi P2P 高速写入（推荐）") {
-                session.requestCustomFlash(board: .tft, preferWifi: true)
+            Button("Wi-Fi 高速写入（手动连热点 · 推荐）") {
+                session.requestCustomFlash(board: .tft, tftTransport: .wifiManual)
+            }
+            Button("Wi-Fi 高速写入（自动加入热点）") {
+                session.requestCustomFlash(board: .tft, tftTransport: .wifiAuto)
             }
             Button("蓝牙 BLE 兼容写入") {
-                session.requestCustomFlash(board: .tft, preferWifi: false)
+                session.requestCustomFlash(board: .tft, tftTransport: .ble)
             }
             Button("取消", role: .cancel) {}
         }

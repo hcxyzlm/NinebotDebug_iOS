@@ -11,7 +11,54 @@ public struct PendingFlashAction: Identifiable {
     public let detail: String
     public let board: FirmwareTargetBoard
     public let firmware: Data
-    public let preferWifi: Bool
+    public let tftTransport: TftTransportMode
+
+    public var preferWifi: Bool {
+        board == .tft && tftTransport.usesWifi
+    }
+
+    public init(
+        title: String,
+        detail: String,
+        board: FirmwareTargetBoard,
+        firmware: Data,
+        tftTransport: TftTransportMode = .ble
+    ) {
+        self.title = title
+        self.detail = detail
+        self.board = board
+        self.firmware = firmware
+        self.tftTransport = tftTransport
+    }
+}
+
+public struct ManualWifiHotspotPrompt: Identifiable {
+    public let id = UUID()
+    public let action: PendingFlashAction
+    public let credentials: TftWifiCredentials
+    public let notice: String?
+
+    public init(action: PendingFlashAction, credentials: TftWifiCredentials, notice: String? = nil) {
+        self.action = action
+        self.credentials = credentials
+        self.notice = notice
+    }
+
+    public var hasPassword: Bool {
+        !credentials.password.isEmpty
+    }
+
+    public var displayPassword: String {
+        hasPassword ? credentials.password : "无密码（开放热点）"
+    }
+
+    public var endpointText: String {
+        "\(credentials.ip):\(TftWifiOtaClient.tcpPort)"
+    }
+
+    public var copyableSummary: String {
+        "SSID: \(credentials.ssid)\n密码: \(displayPassword)\n目标地址: \(endpointText)"
+    }
 }
 
 public struct ZonePresentation: Identifiable {
@@ -70,10 +117,13 @@ public final class VehicleSessionViewModel: ObservableObject {
     @Published public var showPowerDiagnostic = false
     @Published public var activeDisplayCapSheet: DisplayCapPresentation?
 
-    // Two-stage flash confirmation + Wi-Fi fallback alerts
+    // Two-stage flash confirmation + manual Wi-Fi hotspot guidance + Wi-Fi fallback alerts
     @Published public var firstConfirmAction: PendingFlashAction?
     @Published public var secondConfirmAction: PendingFlashAction?
+    @Published public var manualWifiPrompt: ManualWifiHotspotPrompt?
     @Published public var wifiFallbackAction: PendingFlashAction?
+    @Published public var wifiFallbackCredentials: TftWifiCredentials?
+    @Published public var canRetryManualWifiFallback = false
     @Published public var wifiFallbackReason = ""
     @Published public var alertMessage: String?
 
@@ -169,7 +219,7 @@ public final class VehicleSessionViewModel: ObservableObject {
 
     // MARK: - Firmware Loading & Double Confirmation
 
-    public func requestBuiltInFlash(_ descriptor: FirmwareAssetDescriptor, preferWifi: Bool = false) {
+    public func requestBuiltInFlash(_ descriptor: FirmwareAssetDescriptor, tftTransport: TftTransportMode = .ble) {
         guard isAuthenticated, !isInteractiveBusy else {
             alertMessage = isAuthenticated ? "已有刷写或调试操作正在执行" : "请先完成车辆蓝牙认证"
             return
@@ -177,12 +227,14 @@ public final class VehicleSessionViewModel: ObservableObject {
         do {
             let data = try loadBundledFirmware(fileName: descriptor.fileName)
             let report = try FirmwareVerifier.verifyBuiltIn(data, against: descriptor)
+            let effectiveTransport: TftTransportMode = descriptor.targetBoard == .tft ? tftTransport : .ble
+            let channelLabel = descriptor.targetBoard == .tft ? effectiveTransport.channelDescription : "BLE GATT"
             firstConfirmAction = PendingFlashAction(
                 title: "\(descriptor.targetBoard.rawValue) 写入：\(descriptor.title)",
-                detail: "车型方案：\(selectedProfile.rawValue)\n文件：\(descriptor.fileName)\n大小：\(report.byteCount) B\nSHA-256：\(report.sha256.prefix(16))…\n通道：\(descriptor.targetBoard == .tft && preferWifi ? "Wi-Fi P2P 高速（失败可回退 BLE）" : "BLE GATT")",
+                detail: "车型方案：\(selectedProfile.rawValue)\n文件：\(descriptor.fileName)\n大小：\(report.byteCount) B\nSHA-256：\(report.sha256.prefix(16))…\n通道：\(channelLabel)",
                 board: descriptor.targetBoard,
                 firmware: data,
-                preferWifi: preferWifi
+                tftTransport: effectiveTransport
             )
         } catch {
             alertMessage = "固件校验失败：\(error.localizedDescription)"
@@ -211,17 +263,19 @@ public final class VehicleSessionViewModel: ObservableObject {
         }
     }
 
-    public func requestCustomFlash(board: FirmwareTargetBoard, preferWifi: Bool) {
+    public func requestCustomFlash(board: FirmwareTargetBoard, tftTransport: TftTransportMode = .ble) {
         let data = board == .dis ? customDisData : customTftData
         let name = board == .dis ? customDisName : customTftName
         guard let data else { return }
         let sha = NinebotProtocol.sha256Hex(data)
+        let effectiveTransport: TftTransportMode = board == .tft ? tftTransport : .ble
+        let channelLabel = board == .tft ? effectiveTransport.channelDescription : "BLE GATT"
         firstConfirmAction = PendingFlashAction(
             title: "写入自定义 \(board.rawValue) 固件",
-            detail: "文件：\(name)\n大小：\(data.count) B\nSHA-256：\(sha.prefix(16))…\n目标板：\(board.rawValue) (0x\(String(format: "%02X", board.boardId)))",
+            detail: "文件：\(name)\n大小：\(data.count) B\nSHA-256：\(sha.prefix(16))…\n目标板：\(board.rawValue) (0x\(String(format: "%02X", board.boardId)))\n通道：\(channelLabel)",
             board: board,
             firmware: data,
-            preferWifi: preferWifi
+            tftTransport: effectiveTransport
         )
     }
 
@@ -236,17 +290,100 @@ public final class VehicleSessionViewModel: ObservableObject {
         runFlash(action)
     }
 
+    public func confirmManualWifiConnected() {
+        guard let prompt = manualWifiPrompt else { return }
+        manualWifiPrompt = nil
+        runManualWifiTransfer(action: prompt.action, credentials: prompt.credentials)
+    }
+
+    public func cancelManualWifiPrompt() {
+        guard manualWifiPrompt != nil else { return }
+        manualWifiPrompt = nil
+        progressVisible = false
+        progressFailed = false
+        statusText = "已取消 TFT 手动 Wi-Fi 写入"
+    }
+
+    public func fallbackToBleFromManualWifi() {
+        guard let prompt = manualWifiPrompt else { return }
+        manualWifiPrompt = nil
+        let bleAction = PendingFlashAction(
+            title: prompt.action.title,
+            detail: prompt.action.detail,
+            board: .tft,
+            firmware: prompt.action.firmware,
+            tftTransport: .ble
+        )
+        runFlash(bleAction)
+    }
+
+    public func retryManualWifiFromFallback() {
+        guard let action = wifiFallbackAction, let creds = wifiFallbackCredentials else { return }
+        let reason = wifiFallbackReason
+        wifiFallbackAction = nil
+        wifiFallbackCredentials = nil
+        canRetryManualWifiFallback = false
+        progressFailed = false
+        progressDetail = "等待手动连接车机热点 \(creds.ssid)…"
+        statusText = "请确认手机已连接热点 \(creds.ssid)，再点击开始高速写入"
+        manualWifiPrompt = ManualWifiHotspotPrompt(
+            action: action,
+            credentials: creds,
+            notice: reason.isEmpty ? nil : "上次连接未成功：\(reason)"
+        )
+    }
+
+    public func dismissWifiFallback() {
+        wifiFallbackAction = nil
+        wifiFallbackCredentials = nil
+        canRetryManualWifiFallback = false
+    }
+
     public func executeWifiFallbackToBle() {
         guard let action = wifiFallbackAction else { return }
-        wifiFallbackAction = nil
+        dismissWifiFallback()
         let bleAction = PendingFlashAction(
             title: action.title,
             detail: action.detail,
             board: .tft,
             firmware: action.firmware,
-            preferWifi: false
+            tftTransport: .ble
         )
         runFlash(bleAction)
+    }
+
+    /// Classifies a TFT Wi-Fi OTA failure and transitions ViewModel state cleanly:
+    /// - Automatic hotspot join failures with credentials already fetched immediately open the manual hotspot sheet.
+    /// - Other Wi-Fi / TCP errors present the fallback alert (preserving credentials for one-tap manual retry when applicable).
+    public func handleWifiFailure(
+        action: PendingFlashAction,
+        credentials: TftWifiCredentials?,
+        error: Error
+    ) {
+        let message = error.localizedDescription
+        if let credentials, TftWifiOtaClient.shouldAutoPresentManualHotspot(for: error) {
+            progressFailed = false
+            progressDetail = "自动加入热点不可用，请手动连接热点 \(credentials.ssid)"
+            statusText = "请手动连接车机 Wi-Fi：\(credentials.ssid)"
+            manualWifiPrompt = ManualWifiHotspotPrompt(
+                action: action,
+                credentials: credentials,
+                notice: "自动加入热点失败（未启用 Hotspot Configuration 权限或操作被取消）。请在系统设置手动连接以下车机热点后继续高速写入。"
+            )
+            return
+        }
+
+        progressFailed = true
+        progressDetail = "失败 · \(message)"
+        statusText = "写入失败：\(message)"
+        if action.board == .tft && action.preferWifi && (isAuthenticated || credentials != nil) {
+            wifiFallbackReason = message
+            wifiFallbackAction = action
+            wifiFallbackCredentials = credentials
+            canRetryManualWifiFallback = credentials != nil && TftWifiOtaClient.shouldOfferManualHotspotRetry(for: error)
+        } else {
+            alertMessage = message
+        }
     }
 
     private func runFlash(_ action: PendingFlashAction) {
@@ -266,6 +403,7 @@ public final class VehicleSessionViewModel: ObservableObject {
                 self.isOtaInProgress = false
                 self.setIdleTimerDisabled(false)
             }
+            var fetchedCredentials: TftWifiCredentials?
             do {
                 if action.board == .dis {
                     try await bleClient.flashDisFirmware(
@@ -279,12 +417,25 @@ public final class VehicleSessionViewModel: ObservableObject {
                     )
                     progressPercent = 100
                     progressDetail = "完成 · IAP CRC 已通过"
-                } else if action.preferWifi {
+                } else if action.tftTransport == .wifiManual {
                     statusText = "正在通过蓝牙读取车机 Wi-Fi 热点信息 (0xE3/0xEB/0xEF)…"
                     let creds = try await bleClient.readTftWifiCredentials()
+                    fetchedCredentials = creds
+                    progressDetail = "已读取热点 \(creds.ssid)，等待手动连接…"
+                    statusText = "请在系统设置连接车机 Wi-Fi：\(creds.ssid)"
+                    manualWifiPrompt = ManualWifiHotspotPrompt(
+                        action: action,
+                        credentials: creds,
+                        notice: nil
+                    )
+                } else if action.tftTransport == .wifiAuto {
+                    statusText = "正在通过蓝牙读取车机 Wi-Fi 热点信息 (0xE3/0xEB/0xEF)…"
+                    let creds = try await bleClient.readTftWifiCredentials()
+                    fetchedCredentials = creds
                     try await wifiOtaClient.flashTftFirmware(
                         credentials: creds,
                         firmware: action.firmware,
+                        autoJoinHotspot: true,
                         onStage: { [weak self] msg in
                             Task { @MainActor in self?.statusText = msg }
                         },
@@ -308,15 +459,51 @@ public final class VehicleSessionViewModel: ObservableObject {
                     progressDetail = "完成 · IAP RESET 已发送"
                 }
             } catch {
-                progressFailed = true
-                progressDetail = "失败 · \(error.localizedDescription)"
-                statusText = "写入失败：\(error.localizedDescription)"
-                if action.board == .tft && action.preferWifi && isAuthenticated {
-                    wifiFallbackReason = error.localizedDescription
-                    wifiFallbackAction = action
+                if action.board == .tft && action.preferWifi {
+                    handleWifiFailure(action: action, credentials: fetchedCredentials, error: error)
                 } else {
+                    progressFailed = true
+                    progressDetail = "失败 · \(error.localizedDescription)"
+                    statusText = "写入失败：\(error.localizedDescription)"
                     alertMessage = error.localizedDescription
                 }
+            }
+        }
+    }
+
+    private func runManualWifiTransfer(action: PendingFlashAction, credentials: TftWifiCredentials) {
+        isOtaInProgress = true
+        setIdleTimerDisabled(true)
+
+        progressVisible = true
+        progressFailed = false
+        progressTitle = "\(action.title) · \(action.firmware.count) B"
+        progressPercent = 0
+        progressDetail = "正在直连车机 TCP \(credentials.ip):\(TftWifiOtaClient.tcpPort)…"
+        eta.reset()
+
+        Task { [weak self] in
+            guard let self else { return }
+            defer {
+                self.isOtaInProgress = false
+                self.setIdleTimerDisabled(false)
+            }
+            do {
+                try await wifiOtaClient.flashTftFirmware(
+                    credentials: credentials,
+                    firmware: action.firmware,
+                    autoJoinHotspot: false,
+                    onStage: { [weak self] msg in
+                        Task { @MainActor in self?.statusText = msg }
+                    },
+                    onProgress: { [weak self] pct, idx, total in
+                        Task { @MainActor in self?.updateProgress(channel: "TFT Wi-Fi OTA", pct: pct, idx: idx, total: total) }
+                    }
+                )
+                progressPercent = 100
+                progressDetail = "完成 · Wi-Fi 校验通过并已发送重启"
+            } catch {
+                handleWifiFailure(action: action, credentials: credentials, error: error)
             }
         }
     }

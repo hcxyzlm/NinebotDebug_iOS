@@ -5,6 +5,30 @@ import Network
 import NetworkExtension
 #endif
 
+/// Transport mode selection for TFT firmware flashing.
+public enum TftTransportMode: String, Sendable, Equatable, CaseIterable {
+    /// Read SoftAP SSID/password via BLE, guide the user to connect in iOS Settings -> Wi-Fi,
+    /// then flash over `NWConnection(.wifi)` directly without requiring the Hotspot Configuration entitlement.
+    case wifiManual
+    /// Attempt `NEHotspotConfigurationManager` automatic hotspot join first; automatically falls back
+    /// to the manual hotspot guidance sheet if the entitlement is absent or system join fails.
+    case wifiAuto
+    /// Compatible BLE GATT OTA (`trans_mode=5`).
+    case ble
+
+    public var usesWifi: Bool {
+        self != .ble
+    }
+
+    public var channelDescription: String {
+        switch self {
+        case .wifiManual: return "Wi-Fi P2P 高速（手动连热点 · 免签名权限）"
+        case .wifiAuto: return "Wi-Fi P2P 高速（自动加入热点，失败可转手动/BLE）"
+        case .ble: return "BLE GATT（trans_mode=5）"
+        }
+    }
+}
+
 /// High-speed TFT OTA client over the vehicle's Wi-Fi P2P GO SoftAP TCP server
 /// (192.168.1.1:16868, plaintext 5A A5 com_protocol v3, 128-packet sliding window).
 /// Uses `Network.framework` (`NWConnection` with `requiredInterfaceType = .wifi`) to prevent iOS
@@ -16,7 +40,7 @@ public final class TftWifiOtaClient: @unchecked Sendable {
     private static let packetSize = 128
     private static let defaultWindow = 128
 
-    public enum WifiOtaError: LocalizedError {
+    public enum WifiOtaError: LocalizedError, Equatable {
         case invalidCredentials
         case emptyFirmware
         case hotspotJoinFailed(String)
@@ -34,6 +58,27 @@ public final class TftWifiOtaClient: @unchecked Sendable {
                 return String(format: "TFT Wi-Fi 响应校验失败：expected=0x%04X actual=0x%04X", expected, actual)
             case .protocolRejected(let msg): return msg
             }
+        }
+    }
+
+    /// Returns true when automatic `NEHotspotConfiguration` join failed (e.g. missing Hotspot Configuration
+    /// entitlement on a free Apple ID or user tapped Cancel), meaning the UI should immediately open the
+    /// manual Wi-Fi hotspot guidance sheet with the already-fetched credentials.
+    public static func shouldAutoPresentManualHotspot(for error: Error) -> Bool {
+        if case .hotspotJoinFailed = error as? WifiOtaError {
+            return true
+        }
+        return false
+    }
+
+    /// Returns true when the error is Wi-Fi association or TCP reachability related so retrying via the
+    /// manual hotspot guidance sheet makes sense.
+    public static func shouldOfferManualHotspotRetry(for error: Error) -> Bool {
+        switch error as? WifiOtaError {
+        case .hotspotJoinFailed, .tcpFailed:
+            return true
+        default:
+            return false
         }
     }
 
@@ -101,10 +146,13 @@ public final class TftWifiOtaClient: @unchecked Sendable {
             onStage("正在连接车机 Wi-Fi：\(credentials.ssid)（请在系统弹窗点“加入”）…")
             try await joinHotspot(ssid: credentials.ssid, password: credentials.password)
             try await Task.sleep(nanoseconds: 350_000_000)
+            onStage("Wi-Fi 已就绪，正在通过 Wi-Fi 网卡直连 TCP \(credentials.ip):\(Self.tcpPort)…")
+        } else {
+            onStage("正在通过已连接的车机 Wi-Fi（\(credentials.ssid)）直连 TCP \(credentials.ip):\(Self.tcpPort)…")
         }
-        #endif
-
+        #else
         onStage("Wi-Fi 已就绪，正在通过 Wi-Fi 网卡直连 TCP \(credentials.ip):\(Self.tcpPort)…")
+        #endif
         let stream = try await TcpStream.connect(host: credentials.ip, port: Self.tcpPort, logger: logger)
         defer {
             stream.close()

@@ -64,6 +64,20 @@ struct RootTabView: View {
             DisplayCapSheet(initialEnabled: item.enabled)
                 .environmentObject(session)
         }
+        .sheet(item: $session.manualWifiPrompt) { prompt in
+            ManualWifiHotspotSheet(
+                prompt: prompt,
+                onStartTransfer: {
+                    session.confirmManualWifiConnected()
+                },
+                onFallbackToBle: {
+                    session.fallbackToBleFromManualWifi()
+                },
+                onCancel: {
+                    session.cancelManualWifiPrompt()
+                }
+            )
+        }
         .alert("免责声明", isPresented: $session.showDisclaimer) {
             Button("我已知晓并继续", role: .none) {
                 session.showDisclaimer = false
@@ -107,17 +121,22 @@ struct RootTabView: View {
             "Wi-Fi 高速写入未完成",
             isPresented: Binding(
                 get: { session.wifiFallbackAction != nil },
-                set: { if !$0 { session.wifiFallbackAction = nil } }
+                set: { if !$0 { session.dismissWifiFallback() } }
             )
         ) {
+            if session.canRetryManualWifiFallback {
+                Button("手动连热点重试 Wi-Fi") {
+                    session.retryManualWifiFromFallback()
+                }
+            }
             Button("改用蓝牙写入") {
                 session.executeWifiFallbackToBle()
             }
             Button("关闭", role: .cancel) {
-                session.wifiFallbackAction = nil
+                session.dismissWifiFallback()
             }
         } message: {
-            Text("原因：\(session.wifiFallbackReason)\n\n如果该车型不支持 Wi-Fi 热点或热点连接失败，可改用蓝牙兼容模式继续写入。")
+            Text("原因：\(session.wifiFallbackReason)\n\n请确认手机已连接到车机 Wi-Fi 热点后再试，或直接改用蓝牙兼容模式继续写入。")
         }
         .alert(
             "提示",

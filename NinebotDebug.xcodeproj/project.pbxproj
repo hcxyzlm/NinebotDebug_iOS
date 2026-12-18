@@ -41,11 +41,13 @@
 		A100001F0000000000000001 /* DiagnosticLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000200000000000000001 /* DiagnosticLogger.swift */; };
 		A10000200000000000000001 /* TftWifiOtaClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000210000000000000001 /* TftWifiOtaClient.swift */; };
 		A10000210000000000000001 /* VehicleBleClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000220000000000000001 /* VehicleBleClient.swift */; };
+		A10000220000000000000001 /* ManualWifiHotspotSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000230000000000000001 /* ManualWifiHotspotSheet.swift */; };
 		A10000310000000000000001 /* ExtensionProtocolsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000310000000000000001 /* ExtensionProtocolsTests.swift */; };
 		A10000320000000000000001 /* NinebotEncryption2Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000320000000000000001 /* NinebotEncryption2Tests.swift */; };
 		A10000330000000000000001 /* NinebotTeaAndFirmwareTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000330000000000000001 /* NinebotTeaAndFirmwareTests.swift */; };
 		A10000340000000000000001 /* PollerAndEtaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000340000000000000001 /* PollerAndEtaTests.swift */; };
 		A10000350000000000000001 /* VersionCheckerAndThrottleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000350000000000000001 /* VersionCheckerAndThrottleTests.swift */; };
+		A10000360000000000000001 /* ManualWifiHotspotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000360000000000000001 /* ManualWifiHotspotTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -99,11 +101,13 @@
 		A20000200000000000000001 /* DiagnosticLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticLogger.swift; sourceTree = "<group>"; };
 		A20000210000000000000001 /* TftWifiOtaClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TftWifiOtaClient.swift; sourceTree = "<group>"; };
 		A20000220000000000000001 /* VehicleBleClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleBleClient.swift; sourceTree = "<group>"; };
+		A20000230000000000000001 /* ManualWifiHotspotSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualWifiHotspotSheet.swift; sourceTree = "<group>"; };
 		A20000310000000000000001 /* ExtensionProtocolsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionProtocolsTests.swift; sourceTree = "<group>"; };
 		A20000320000000000000001 /* NinebotEncryption2Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NinebotEncryption2Tests.swift; sourceTree = "<group>"; };
 		A20000330000000000000001 /* NinebotTeaAndFirmwareTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NinebotTeaAndFirmwareTests.swift; sourceTree = "<group>"; };
 		A20000340000000000000001 /* PollerAndEtaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PollerAndEtaTests.swift; sourceTree = "<group>"; };
 		A20000350000000000000001 /* VersionCheckerAndThrottleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VersionCheckerAndThrottleTests.swift; sourceTree = "<group>"; };
+		A20000360000000000000001 /* ManualWifiHotspotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualWifiHotspotTests.swift; sourceTree = "<group>"; };
 		D6FF8E08E04EBF79BAA678B6 /* Pods_NinebotDebug.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_NinebotDebug.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		E621B6D5BBAFDE3290FE82E9 /* Pods-NinebotDebugTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NinebotDebugTests.debug.xcconfig"; path = "Target Support Files/Pods-NinebotDebugTests/Pods-NinebotDebugTests.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -145,7 +149,6 @@
 				E621B6D5BBAFDE3290FE82E9 /* Pods-NinebotDebugTests.debug.xcconfig */,
 				6BCBBE66B0D27D6132B762A3 /* Pods-NinebotDebugTests.release.xcconfig */,
 			);
-			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
@@ -194,6 +197,7 @@
 				A200000E0000000000000001 /* PowerDiagnosticSheet.swift */,
 				A200000F0000000000000001 /* PowerPeakSheet.swift */,
 				A20000100000000000000001 /* DisplayCapSheet.swift */,
+				A20000230000000000000001 /* ManualWifiHotspotSheet.swift */,
 				A20000070000000000000001 /* SettingsAndLogsView.swift */,
 				A20000110000000000000001 /* ContributorsView.swift */,
 			);
@@ -290,6 +294,7 @@
 				A20000330000000000000001 /* NinebotTeaAndFirmwareTests.swift */,
 				A20000340000000000000001 /* PollerAndEtaTests.swift */,
 				A20000350000000000000001 /* VersionCheckerAndThrottleTests.swift */,
+				A20000360000000000000001 /* ManualWifiHotspotTests.swift */,
 			);
 			path = NinebotDebugTests;
 			sourceTree = "<group>";
@@ -390,9 +395,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-NinebotDebug/Pods-NinebotDebug-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-NinebotDebug/Pods-NinebotDebug-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -478,6 +487,7 @@
 				A100000D0000000000000001 /* PowerDiagnosticSheet.swift in Sources */,
 				A100000E0000000000000001 /* PowerPeakSheet.swift in Sources */,
 				A100000F0000000000000001 /* DisplayCapSheet.swift in Sources */,
+				A10000220000000000000001 /* ManualWifiHotspotSheet.swift in Sources */,
 				A10000070000000000000001 /* SettingsAndLogsView.swift in Sources */,
 				A10000100000000000000001 /* ContributorsView.swift in Sources */,
 			);
@@ -492,6 +502,7 @@
 				A10000330000000000000001 /* NinebotTeaAndFirmwareTests.swift in Sources */,
 				A10000340000000000000001 /* PollerAndEtaTests.swift in Sources */,
 				A10000350000000000000001 /* VersionCheckerAndThrottleTests.swift in Sources */,
+				A10000360000000000000001 /* ManualWifiHotspotTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -554,6 +565,7 @@
 				CODE_SIGN_ENTITLEMENTS = NinebotDebugApp/NinebotDebug.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 84;
+				DEVELOPMENT_TEAM = 4LKW42Z894;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = NinebotDebugApp/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
@@ -579,6 +591,7 @@
 				CODE_SIGN_ENTITLEMENTS = NinebotDebugApp/NinebotDebug.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 84;
+				DEVELOPMENT_TEAM = 4LKW42Z894;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = NinebotDebugApp/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
