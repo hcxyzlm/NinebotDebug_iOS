@@ -1,0 +1,672 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3D88103991D20B1D88FF48AF /* Pods_NinebotDebug.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D6FF8E08E04EBF79BAA678B6 /* Pods_NinebotDebug.framework */; };
+		8219945547FD905262DE34C9 /* Pods_NinebotDebugTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9756C577B3CB37DD537B0255 /* Pods_NinebotDebugTests.framework */; };
+		A10000010000000000000001 /* NinebotDebugApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000001 /* NinebotDebugApp.swift */; };
+		A10000020000000000000001 /* VehicleSessionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000020000000000000001 /* VehicleSessionViewModel.swift */; };
+		A10000030000000000000001 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000030000000000000001 /* RootTabView.swift */; };
+		A10000040000000000000001 /* VehicleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000040000000000000001 /* VehicleView.swift */; };
+		A10000050000000000000001 /* FirmwareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000050000000000000001 /* FirmwareView.swift */; };
+		A10000060000000000000001 /* LightingEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000060000000000000001 /* LightingEditorSheet.swift */; };
+		A10000070000000000000001 /* SettingsAndLogsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000070000000000000001 /* SettingsAndLogsView.swift */; };
+		A10000080000000000000001 /* Firmware in Resources */ = {isa = PBXBuildFile; fileRef = A20000080000000000000001 /* Firmware */; };
+		A100000A0000000000000001 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000B0000000000000001 /* DesignSystem.swift */; };
+		A100000B0000000000000001 /* LightingColorPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000C0000000000000001 /* LightingColorPanelView.swift */; };
+		A100000C0000000000000001 /* SplashContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000D0000000000000001 /* SplashContainerView.swift */; };
+		A100000D0000000000000001 /* PowerDiagnosticSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000E0000000000000001 /* PowerDiagnosticSheet.swift */; };
+		A100000E0000000000000001 /* PowerPeakSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000F0000000000000001 /* PowerPeakSheet.swift */; };
+		A100000F0000000000000001 /* DisplayCapSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000100000000000000001 /* DisplayCapSheet.swift */; };
+		A10000100000000000000001 /* ContributorsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000110000000000000001 /* ContributorsView.swift */; };
+		A10000110000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000120000000000000001 /* Assets.xcassets */; };
+		A10000120000000000000001 /* NinebotEncryption2.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000130000000000000001 /* NinebotEncryption2.swift */; };
+		A10000130000000000000001 /* NinebotTea.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000140000000000000001 /* NinebotTea.swift */; };
+		A10000140000000000000001 /* PairingKeyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000150000000000000001 /* PairingKeyStore.swift */; };
+		A10000150000000000000001 /* EncryptedNotificationBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000160000000000000001 /* EncryptedNotificationBuffer.swift */; };
+		A10000160000000000000001 /* ExtensionProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000170000000000000001 /* ExtensionProtocols.swift */; };
+		A10000170000000000000001 /* FirmwareCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000180000000000000001 /* FirmwareCatalog.swift */; };
+		A10000180000000000000001 /* FirmwareVerifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000190000000000000001 /* FirmwareVerifier.swift */; };
+		A10000190000000000000001 /* FrameCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200001A0000000000000001 /* FrameCodec.swift */; };
+		A100001A0000000000000001 /* ThrottleLightingProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200001B0000000000000001 /* ThrottleLightingProtocol.swift */; };
+		A100001B0000000000000001 /* VehicleModelCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200001C0000000000000001 /* VehicleModelCatalog.swift */; };
+		A100001C0000000000000001 /* EtaEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200001D0000000000000001 /* EtaEstimator.swift */; };
+		A100001D0000000000000001 /* PowerDiagnosticPoller.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200001E0000000000000001 /* PowerDiagnosticPoller.swift */; };
+		A100001E0000000000000001 /* VersionChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200001F0000000000000001 /* VersionChecker.swift */; };
+		A100001F0000000000000001 /* DiagnosticLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000200000000000000001 /* DiagnosticLogger.swift */; };
+		A10000200000000000000001 /* TftWifiOtaClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000210000000000000001 /* TftWifiOtaClient.swift */; };
+		A10000210000000000000001 /* VehicleBleClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000220000000000000001 /* VehicleBleClient.swift */; };
+		A10000310000000000000001 /* ExtensionProtocolsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000310000000000000001 /* ExtensionProtocolsTests.swift */; };
+		A10000320000000000000001 /* NinebotEncryption2Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000320000000000000001 /* NinebotEncryption2Tests.swift */; };
+		A10000330000000000000001 /* NinebotTeaAndFirmwareTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000330000000000000001 /* NinebotTeaAndFirmwareTests.swift */; };
+		A10000340000000000000001 /* PollerAndEtaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000340000000000000001 /* PollerAndEtaTests.swift */; };
+		A10000350000000000000001 /* VersionCheckerAndThrottleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000350000000000000001 /* VersionCheckerAndThrottleTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AC0000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A70000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A50000010000000000000001;
+			remoteInfo = NinebotDebug;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		2E854F286BD30FF6202BF92F /* Pods-NinebotDebug.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NinebotDebug.release.xcconfig"; path = "Target Support Files/Pods-NinebotDebug/Pods-NinebotDebug.release.xcconfig"; sourceTree = "<group>"; };
+		6BCBBE66B0D27D6132B762A3 /* Pods-NinebotDebugTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NinebotDebugTests.release.xcconfig"; path = "Target Support Files/Pods-NinebotDebugTests/Pods-NinebotDebugTests.release.xcconfig"; sourceTree = "<group>"; };
+		729C9A467CBE87F995953963 /* Pods-NinebotDebug.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NinebotDebug.debug.xcconfig"; path = "Target Support Files/Pods-NinebotDebug/Pods-NinebotDebug.debug.xcconfig"; sourceTree = "<group>"; };
+		9756C577B3CB37DD537B0255 /* Pods_NinebotDebugTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_NinebotDebugTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000001 /* NinebotDebug.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NinebotDebug.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000002 /* NinebotDebugTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NinebotDebugTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000010000000000000001 /* NinebotDebugApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NinebotDebugApp.swift; sourceTree = "<group>"; };
+		A20000020000000000000001 /* VehicleSessionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleSessionViewModel.swift; sourceTree = "<group>"; };
+		A20000030000000000000001 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		A20000040000000000000001 /* VehicleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleView.swift; sourceTree = "<group>"; };
+		A20000050000000000000001 /* FirmwareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirmwareView.swift; sourceTree = "<group>"; };
+		A20000060000000000000001 /* LightingEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LightingEditorSheet.swift; sourceTree = "<group>"; };
+		A20000070000000000000001 /* SettingsAndLogsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsAndLogsView.swift; sourceTree = "<group>"; };
+		A20000080000000000000001 /* Firmware */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Firmware; sourceTree = "<group>"; };
+		A20000090000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A200000A0000000000000001 /* NinebotDebug.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NinebotDebug.entitlements; sourceTree = "<group>"; };
+		A200000B0000000000000001 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		A200000C0000000000000001 /* LightingColorPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LightingColorPanelView.swift; sourceTree = "<group>"; };
+		A200000D0000000000000001 /* SplashContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashContainerView.swift; sourceTree = "<group>"; };
+		A200000E0000000000000001 /* PowerDiagnosticSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerDiagnosticSheet.swift; sourceTree = "<group>"; };
+		A200000F0000000000000001 /* PowerPeakSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerPeakSheet.swift; sourceTree = "<group>"; };
+		A20000100000000000000001 /* DisplayCapSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayCapSheet.swift; sourceTree = "<group>"; };
+		A20000110000000000000001 /* ContributorsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContributorsView.swift; sourceTree = "<group>"; };
+		A20000120000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A20000130000000000000001 /* NinebotEncryption2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NinebotEncryption2.swift; sourceTree = "<group>"; };
+		A20000140000000000000001 /* NinebotTea.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NinebotTea.swift; sourceTree = "<group>"; };
+		A20000150000000000000001 /* PairingKeyStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingKeyStore.swift; sourceTree = "<group>"; };
+		A20000160000000000000001 /* EncryptedNotificationBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EncryptedNotificationBuffer.swift; sourceTree = "<group>"; };
+		A20000170000000000000001 /* ExtensionProtocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionProtocols.swift; sourceTree = "<group>"; };
+		A20000180000000000000001 /* FirmwareCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirmwareCatalog.swift; sourceTree = "<group>"; };
+		A20000190000000000000001 /* FirmwareVerifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirmwareVerifier.swift; sourceTree = "<group>"; };
+		A200001A0000000000000001 /* FrameCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameCodec.swift; sourceTree = "<group>"; };
+		A200001B0000000000000001 /* ThrottleLightingProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThrottleLightingProtocol.swift; sourceTree = "<group>"; };
+		A200001C0000000000000001 /* VehicleModelCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleModelCatalog.swift; sourceTree = "<group>"; };
+		A200001D0000000000000001 /* EtaEstimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EtaEstimator.swift; sourceTree = "<group>"; };
+		A200001E0000000000000001 /* PowerDiagnosticPoller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerDiagnosticPoller.swift; sourceTree = "<group>"; };
+		A200001F0000000000000001 /* VersionChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VersionChecker.swift; sourceTree = "<group>"; };
+		A20000200000000000000001 /* DiagnosticLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticLogger.swift; sourceTree = "<group>"; };
+		A20000210000000000000001 /* TftWifiOtaClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TftWifiOtaClient.swift; sourceTree = "<group>"; };
+		A20000220000000000000001 /* VehicleBleClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleBleClient.swift; sourceTree = "<group>"; };
+		A20000310000000000000001 /* ExtensionProtocolsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionProtocolsTests.swift; sourceTree = "<group>"; };
+		A20000320000000000000001 /* NinebotEncryption2Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NinebotEncryption2Tests.swift; sourceTree = "<group>"; };
+		A20000330000000000000001 /* NinebotTeaAndFirmwareTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NinebotTeaAndFirmwareTests.swift; sourceTree = "<group>"; };
+		A20000340000000000000001 /* PollerAndEtaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PollerAndEtaTests.swift; sourceTree = "<group>"; };
+		A20000350000000000000001 /* VersionCheckerAndThrottleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VersionCheckerAndThrottleTests.swift; sourceTree = "<group>"; };
+		D6FF8E08E04EBF79BAA678B6 /* Pods_NinebotDebug.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_NinebotDebug.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		E621B6D5BBAFDE3290FE82E9 /* Pods-NinebotDebugTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NinebotDebugTests.debug.xcconfig"; path = "Target Support Files/Pods-NinebotDebugTests/Pods-NinebotDebugTests.debug.xcconfig"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A30000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3D88103991D20B1D88FF48AF /* Pods_NinebotDebug.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A30000020000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8219945547FD905262DE34C9 /* Pods_NinebotDebugTests.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		7E3C8AD734A4CEFEFE425795 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				D6FF8E08E04EBF79BAA678B6 /* Pods_NinebotDebug.framework */,
+				9756C577B3CB37DD537B0255 /* Pods_NinebotDebugTests.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		93AB5A38E278AD9B8F20F29A /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				729C9A467CBE87F995953963 /* Pods-NinebotDebug.debug.xcconfig */,
+				2E854F286BD30FF6202BF92F /* Pods-NinebotDebug.release.xcconfig */,
+				E621B6D5BBAFDE3290FE82E9 /* Pods-NinebotDebugTests.debug.xcconfig */,
+				6BCBBE66B0D27D6132B762A3 /* Pods-NinebotDebugTests.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A40000010000000000000001 /* NinebotDebugApp */,
+				A40000200000000000000001 /* NinebotDebugTests */,
+				A40000050000000000000001 /* Products */,
+				93AB5A38E278AD9B8F20F29A /* Pods */,
+				7E3C8AD734A4CEFEFE425795 /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		A40000010000000000000001 /* NinebotDebugApp */ = {
+			isa = PBXGroup;
+			children = (
+				A20000010000000000000001 /* NinebotDebugApp.swift */,
+				A40000100000000000000001 /* Core */,
+				A40000060000000000000001 /* Components */,
+				A40000020000000000000001 /* ViewModels */,
+				A40000030000000000000001 /* Views */,
+				A40000040000000000000001 /* Resources */,
+				A20000090000000000000001 /* Info.plist */,
+				A200000A0000000000000001 /* NinebotDebug.entitlements */,
+			);
+			path = NinebotDebugApp;
+			sourceTree = "<group>";
+		};
+		A40000020000000000000001 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				A20000020000000000000001 /* VehicleSessionViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		A40000030000000000000001 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A200000D0000000000000001 /* SplashContainerView.swift */,
+				A20000030000000000000001 /* RootTabView.swift */,
+				A20000040000000000000001 /* VehicleView.swift */,
+				A20000050000000000000001 /* FirmwareView.swift */,
+				A20000060000000000000001 /* LightingEditorSheet.swift */,
+				A200000E0000000000000001 /* PowerDiagnosticSheet.swift */,
+				A200000F0000000000000001 /* PowerPeakSheet.swift */,
+				A20000100000000000000001 /* DisplayCapSheet.swift */,
+				A20000070000000000000001 /* SettingsAndLogsView.swift */,
+				A20000110000000000000001 /* ContributorsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A40000040000000000000001 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A20000120000000000000001 /* Assets.xcassets */,
+				A20000080000000000000001 /* Firmware */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A40000050000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000001 /* NinebotDebug.app */,
+				A20000000000000000000002 /* NinebotDebugTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A40000060000000000000001 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				A200000B0000000000000001 /* DesignSystem.swift */,
+				A200000C0000000000000001 /* LightingColorPanelView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		A40000100000000000000001 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				A40000110000000000000001 /* Crypto */,
+				A40000120000000000000001 /* Protocol */,
+				A40000130000000000000001 /* Support */,
+				A40000140000000000000001 /* Transport */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		A40000110000000000000001 /* Crypto */ = {
+			isa = PBXGroup;
+			children = (
+				A20000130000000000000001 /* NinebotEncryption2.swift */,
+				A20000140000000000000001 /* NinebotTea.swift */,
+				A20000150000000000000001 /* PairingKeyStore.swift */,
+			);
+			path = Crypto;
+			sourceTree = "<group>";
+		};
+		A40000120000000000000001 /* Protocol */ = {
+			isa = PBXGroup;
+			children = (
+				A20000160000000000000001 /* EncryptedNotificationBuffer.swift */,
+				A20000170000000000000001 /* ExtensionProtocols.swift */,
+				A20000180000000000000001 /* FirmwareCatalog.swift */,
+				A20000190000000000000001 /* FirmwareVerifier.swift */,
+				A200001A0000000000000001 /* FrameCodec.swift */,
+				A200001B0000000000000001 /* ThrottleLightingProtocol.swift */,
+				A200001C0000000000000001 /* VehicleModelCatalog.swift */,
+			);
+			path = Protocol;
+			sourceTree = "<group>";
+		};
+		A40000130000000000000001 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				A200001D0000000000000001 /* EtaEstimator.swift */,
+				A200001E0000000000000001 /* PowerDiagnosticPoller.swift */,
+				A200001F0000000000000001 /* VersionChecker.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		A40000140000000000000001 /* Transport */ = {
+			isa = PBXGroup;
+			children = (
+				A20000200000000000000001 /* DiagnosticLogger.swift */,
+				A20000210000000000000001 /* TftWifiOtaClient.swift */,
+				A20000220000000000000001 /* VehicleBleClient.swift */,
+			);
+			path = Transport;
+			sourceTree = "<group>";
+		};
+		A40000200000000000000001 /* NinebotDebugTests */ = {
+			isa = PBXGroup;
+			children = (
+				A20000310000000000000001 /* ExtensionProtocolsTests.swift */,
+				A20000320000000000000001 /* NinebotEncryption2Tests.swift */,
+				A20000330000000000000001 /* NinebotTeaAndFirmwareTests.swift */,
+				A20000340000000000000001 /* PollerAndEtaTests.swift */,
+				A20000350000000000000001 /* VersionCheckerAndThrottleTests.swift */,
+			);
+			path = NinebotDebugTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000010000000000000001 /* NinebotDebug */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A80000020000000000000001 /* Build configuration list for PBXNativeTarget "NinebotDebug" */;
+			buildPhases = (
+				6205BBC52167E8B74B849390 /* [CP] Check Pods Manifest.lock */,
+				A60000010000000000000001 /* Sources */,
+				A30000010000000000000001 /* Frameworks */,
+				A60000020000000000000001 /* Resources */,
+				35B1E91415258D513CC86728 /* [CP] Copy Pods Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NinebotDebug;
+			productName = NinebotDebug;
+			productReference = A20000000000000000000001 /* NinebotDebug.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A50000020000000000000001 /* NinebotDebugTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A80000030000000000000001 /* Build configuration list for PBXNativeTarget "NinebotDebugTests" */;
+			buildPhases = (
+				5BD4B6EBF338F7285DEEBD56 /* [CP] Check Pods Manifest.lock */,
+				A60000030000000000000001 /* Sources */,
+				A30000020000000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AD0000010000000000000001 /* PBXTargetDependency */,
+			);
+			name = NinebotDebugTests;
+			productName = NinebotDebugTests;
+			productReference = A20000000000000000000002 /* NinebotDebugTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A70000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A50000020000000000000001 = {
+						TestTargetID = A50000010000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = A80000010000000000000001 /* Build configuration list for PBXProject "NinebotDebug" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh_CN;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				zh_CN,
+				Base,
+			);
+			mainGroup = A40000000000000000000001;
+			productRefGroup = A40000050000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A50000010000000000000001 /* NinebotDebug */,
+				A50000020000000000000001 /* NinebotDebugTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A60000020000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000110000000000000001 /* Assets.xcassets in Resources */,
+				A10000080000000000000001 /* Firmware in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		35B1E91415258D513CC86728 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-NinebotDebug/Pods-NinebotDebug-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-NinebotDebug/Pods-NinebotDebug-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-NinebotDebug/Pods-NinebotDebug-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		5BD4B6EBF338F7285DEEBD56 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-NinebotDebugTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		6205BBC52167E8B74B849390 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-NinebotDebug-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A60000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* NinebotDebugApp.swift in Sources */,
+				A10000120000000000000001 /* NinebotEncryption2.swift in Sources */,
+				A10000130000000000000001 /* NinebotTea.swift in Sources */,
+				A10000140000000000000001 /* PairingKeyStore.swift in Sources */,
+				A10000150000000000000001 /* EncryptedNotificationBuffer.swift in Sources */,
+				A10000160000000000000001 /* ExtensionProtocols.swift in Sources */,
+				A10000170000000000000001 /* FirmwareCatalog.swift in Sources */,
+				A10000180000000000000001 /* FirmwareVerifier.swift in Sources */,
+				A10000190000000000000001 /* FrameCodec.swift in Sources */,
+				A100001A0000000000000001 /* ThrottleLightingProtocol.swift in Sources */,
+				A100001B0000000000000001 /* VehicleModelCatalog.swift in Sources */,
+				A100001C0000000000000001 /* EtaEstimator.swift in Sources */,
+				A100001D0000000000000001 /* PowerDiagnosticPoller.swift in Sources */,
+				A100001E0000000000000001 /* VersionChecker.swift in Sources */,
+				A100001F0000000000000001 /* DiagnosticLogger.swift in Sources */,
+				A10000200000000000000001 /* TftWifiOtaClient.swift in Sources */,
+				A10000210000000000000001 /* VehicleBleClient.swift in Sources */,
+				A100000A0000000000000001 /* DesignSystem.swift in Sources */,
+				A100000B0000000000000001 /* LightingColorPanelView.swift in Sources */,
+				A10000020000000000000001 /* VehicleSessionViewModel.swift in Sources */,
+				A100000C0000000000000001 /* SplashContainerView.swift in Sources */,
+				A10000030000000000000001 /* RootTabView.swift in Sources */,
+				A10000040000000000000001 /* VehicleView.swift in Sources */,
+				A10000050000000000000001 /* FirmwareView.swift in Sources */,
+				A10000060000000000000001 /* LightingEditorSheet.swift in Sources */,
+				A100000D0000000000000001 /* PowerDiagnosticSheet.swift in Sources */,
+				A100000E0000000000000001 /* PowerPeakSheet.swift in Sources */,
+				A100000F0000000000000001 /* DisplayCapSheet.swift in Sources */,
+				A10000070000000000000001 /* SettingsAndLogsView.swift in Sources */,
+				A10000100000000000000001 /* ContributorsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A60000030000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000310000000000000001 /* ExtensionProtocolsTests.swift in Sources */,
+				A10000320000000000000001 /* NinebotEncryption2Tests.swift in Sources */,
+				A10000330000000000000001 /* NinebotTeaAndFirmwareTests.swift in Sources */,
+				A10000340000000000000001 /* PollerAndEtaTests.swift in Sources */,
+				A10000350000000000000001 /* VersionCheckerAndThrottleTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AD0000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A50000010000000000000001 /* NinebotDebug */;
+			targetProxy = AC0000010000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		B10000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B10000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B10000030000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 729C9A467CBE87F995953963 /* Pods-NinebotDebug.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = NinebotDebugApp/NinebotDebug.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 84;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NinebotDebugApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.9.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.reawork.tftpatcher.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B10000040000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2E854F286BD30FF6202BF92F /* Pods-NinebotDebug.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = NinebotDebugApp/NinebotDebug.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 84;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NinebotDebugApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.9.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.reawork.tftpatcher.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B10000050000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E621B6D5BBAFDE3290FE82E9 /* Pods-NinebotDebugTests.debug.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.reawork.tftpatcher.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NinebotDebug.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/NinebotDebug";
+			};
+			name = Debug;
+		};
+		B10000060000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6BCBBE66B0D27D6132B762A3 /* Pods-NinebotDebugTests.release.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.reawork.tftpatcher.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NinebotDebug.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/NinebotDebug";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A80000010000000000000001 /* Build configuration list for PBXProject "NinebotDebug" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000010000000000000001 /* Debug */,
+				B10000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A80000020000000000000001 /* Build configuration list for PBXNativeTarget "NinebotDebug" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000030000000000000001 /* Debug */,
+				B10000040000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A80000030000000000000001 /* Build configuration list for PBXNativeTarget "NinebotDebugTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000050000000000000001 /* Debug */,
+				B10000060000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A70000010000000000000001 /* Project object */;
+}

@@ -1,0 +1,40 @@
+PODS:
+  - KeychainAccess (4.2.2)
+  - SwiftyBeaver (2.1.1)
+  - ZIPFoundation (0.9.21)
+
+DEPENDENCIES:
+  - KeychainAccess (from `https://github.com/kishikawakatsumi/KeychainAccess.git`, tag `v4.2.2`)
+  - SwiftyBeaver (from `https://github.com/SwiftyBeaver/SwiftyBeaver.git`, tag `2.1.1`)
+  - ZIPFoundation (from `https://github.com/weichsel/ZIPFoundation.git`, tag `0.9.21`)
+
+EXTERNAL SOURCES:
+  KeychainAccess:
+    :git: https://github.com/kishikawakatsumi/KeychainAccess.git
+    :tag: v4.2.2
+  SwiftyBeaver:
+    :git: https://github.com/SwiftyBeaver/SwiftyBeaver.git
+    :tag: 2.1.1
+  ZIPFoundation:
+    :git: https://github.com/weichsel/ZIPFoundation.git
+    :tag: 0.9.21
+
+CHECKOUT OPTIONS:
+  KeychainAccess:
+    :git: https://github.com/kishikawakatsumi/KeychainAccess.git
+    :tag: v4.2.2
+  SwiftyBeaver:
+    :git: https://github.com/SwiftyBeaver/SwiftyBeaver.git
+    :tag: 2.1.1
+  ZIPFoundation:
+    :git: https://github.com/weichsel/ZIPFoundation.git
+    :tag: 0.9.21
+
+SPEC CHECKSUMS:
+  KeychainAccess: c0c4f7f38f6fc7bbe58f5702e25f7bd2f65abf51
+  SwiftyBeaver: ade157e4f857812e7d7f15f2e3396bb8733f8a1c
+  ZIPFoundation: 615b6d5e72037b6d5d83eb77efcb8b55f0eca272
+
+PODFILE CHECKSUM: 2297e4a8e136cb6307d12cd19df88e79a5b18328
+
+COCOAPODS: 1.16.2

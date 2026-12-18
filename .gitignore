@@ -1,0 +1,22 @@
+# Xcode
+.DS_Store
+xcuserdata/
+DerivedData/
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# CocoaPods (keep Podfile & Podfile.lock tracked; ignore downloaded Pods/)
+Pods/
+
+# Logs & captures
+captures/
+*.log
