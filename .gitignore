@@ -17,6 +17,7 @@ DerivedData/
 # CocoaPods (keep Podfile & Podfile.lock tracked; ignore downloaded Pods/)
 Pods/
 
-# Logs & captures
+# Logs, captures & local unpacked dumps
 captures/
+unpacked/
 *.log
