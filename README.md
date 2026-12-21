@@ -1,6 +1,6 @@
 # Ninebot Debug iOS
 
-> 本项目基于原作者 **EVWD1337 / 恶世科技（ReaWork）** 开源的 Android 项目 [**NinebotDebug**](https://github.com/EVWD1337/NinebotDebug)（`v2.9.0 / versionCode 84`）进行 iOS 平台原生移植与适配开发，采用 **Swift + SwiftUI + CocoaPods** 实现（iOS 16.0+），完整还原深色工业美学设计与全部核心功能：启动页与远程公告、BLE GATT 扫描与 Encryption2 认证、DIS/TFT 固件刷写与 Wi-Fi P2P 高速刷写（含免签名手动连热点模式）、自定义 HSV 调色盘灯效、功率动画/诊断、25 km/h 内存显示开关、MZ3 30 速度软开关与贡献者列表。
+> 本项目基于原作者 **EVWD1337 / 恶世科技（ReaWork）** 开源的 Android 项目 [**NinebotDebug**](https://github.com/EVWD1337/NinebotDebug)（`v2.9.1 / versionCode 85`）进行 iOS 平台原生移植与适配开发，采用 **Swift + SwiftUI + CocoaPods** 实现（iOS 16.0+），完整还原深色工业美学设计与全部核心功能：故障风开屏动画与远程公告、BLE GATT 扫描与 Encryption2 认证、15 套车型 DIS/TFT 固件刷写与 Wi-Fi P2P 高速刷写（含免签名手动连热点模式）、自定义 HSV 调色盘灯效、功率动画/诊断、25 km/h 内存显示开关、MZ3 30 速度软开关与贡献者列表。
 
 ---
 
@@ -10,7 +10,7 @@
 
 - **原项目仓库**：[https://github.com/EVWD1337/NinebotDebug](https://github.com/EVWD1337/NinebotDebug)
 - **原作者 / 团队**：**EVWD1337** · **恶世科技（ReaWork）**
-- **原项目基准版本**：`v2.9.0 (versionCode 84)`
+- **原项目基准版本**：`v2.9.1 (versionCode 85)`
 - **原项目开源协议**：MIT License（`Copyright (c) 2026 ReaWork`）
 - **社区贡献者**：同时感谢原项目「贡献人员」列表中的全部 11 位社区贡献者在车型适配、固件提供与实车验证方面的付出。
 
@@ -52,7 +52,7 @@ NinebotDebug_iOS/
 │   │   │   ├── EncryptedNotificationBuffer.swift # 5A A5 密文分片重组与粘包拆分
 │   │   │   ├── FrameCodec.swift                  # 明文帧构造、IAP CRC、4KB 扇区对齐分包器
 │   │   │   ├── VehicleModelCatalog.swift         # 19 组 SN 前四位车型映射表与 2PDA 冲突保护
-│   │   │   ├── FirmwareCatalog.swift             # 13 套车型方案、精确大小/SHA-256 白名单与 TFT 黑名单
+│   │   │   ├── FirmwareCatalog.swift             # 15 套车型方案（含 VZ MIX / MZ1 30）、精确大小/SHA-256 白名单与 TFT 黑名单
 │   │   │   ├── FirmwareVerifier.swift            # SHA-256 + TEA + ZIPFoundation 校验
 │   │   │   ├── ExtensionProtocols.swift          # 0xF0 / 0xF1 / 0xF4 / 0xF5 / 0xF7 扩展协议
 │   │   │   └── ThrottleLightingProtocol.swift    # 0xF2 / 0xF3 油门爆闪与原始通道协议
@@ -69,10 +69,11 @@ NinebotDebug_iOS/
 │   │   └── LightingColorPanelView.swift          # 自绘 2D HSV 色域 + 色相条 + HEX 输入 + 8 预设色块
 │   ├── ViewModels/VehicleSessionViewModel.swift  # 全链路状态编排、二次确认、防息屏与 Wi-Fi 降级
 │   ├── Views/
-│   │   ├── SplashContainerView.swift             # 品牌眼标开屏、远程公告 5s 倒计时与版本更新流
-│   │   ├── RootTabView.swift                     # 顶栏版本号徽章、常驻状态/进度条与自绘底部导航
+│   │   ├── SplashContainerView.swift             # 开屏容器、远程公告 5s 倒计时与 2.9.1 版本更新流
+│   │   ├── GlitchSplashView.swift                # 2100ms 故障风开屏动画（RGB 色差、Logo 撕裂条、遮挡噪块与恢复进度条）
+│   │   ├── RootTabView.swift                     # 顶栏版本号徽章 (2.9.1)、常驻状态/进度条与自绘底部导航
 │   │   ├── VehicleView.swift                     # 车辆连接主卡、车型选择、MZMIX2024 灯光/诊断、MZ3 30 开关
-│   │   ├── FirmwareView.swift                    # 精选灯效 v14 + 原厂恢复/其他固件/本地文件/运行记录四折叠区
+│   │   ├── FirmwareView.swift                    # 精选 DIS 菜单配套固件 v14 TFT R4 + TFT v19.4 配套提示 + 四折叠区
 │   │   ├── LightingEditorSheet.swift             # P 档/行车灯全屏编辑器（5 模式 + 1-10 Hz + 双色面板）
 │   │   ├── PowerPeakSheet.swift                  # 功率动画全屏页（44pt 峰值读数 + 阈值 + 爆闪 + 重新学习）
 │   │   ├── PowerDiagnosticSheet.swift            # 功率诊断全屏页（52pt raw 读数 + 回执老化检测）
@@ -82,8 +83,8 @@ NinebotDebug_iOS/
 │   │   └── ContributorsView.swift                # 11 位贡献者与红底圆角首字母头像列表
 │   └── Resources/
 │       ├── Assets.xcassets/                      # AppIcon (1024×1024)、AppIconEye、LostDog
-│       └── Firmware/                             # 37 个内置推荐固件 .bin 资产
-├── NinebotDebugTests/                            # 25 项 Xcode 原生 XCTest 单元测试（与 Android 向量对齐）
+│       └── Firmware/                             # 41 个内置推荐固件 .bin 资产
+├── NinebotDebugTests/                            # 26 项 Xcode 原生 XCTest 单元测试（与 Android 向量对齐）
 └── docs/test-cases/                              # QA 测试用例与实测报告
 ```
 
@@ -95,7 +96,7 @@ NinebotDebug_iOS/
 # 1. 安装 CocoaPods 依赖并生成 NinebotDebug.xcworkspace
 pod install --no-repo-update
 
-# 2. 在 iOS Simulator 上构建并运行全部 25 项 XCTest 单元测试（含全量 29 个内置推荐固件校验）
+# 2. 在 iOS Simulator 上构建并运行全部 26 项 XCTest 单元测试（含全量 15 套车型 / 33 个推荐固件校验）
 xcodebuild -workspace NinebotDebug.xcworkspace \
            -scheme NinebotDebug \
            -configuration Debug \
