@@ -163,7 +163,7 @@ struct RootTabView: View {
                     .foregroundColor(AppTheme.text)
             }
             Spacer()
-            Text("2.9.0")
+            Text("2.9.1")
                 .font(.system(size: 12, weight: .medium, design: .monospaced))
                 .foregroundColor(AppTheme.muted)
                 .padding(.horizontal, 12)

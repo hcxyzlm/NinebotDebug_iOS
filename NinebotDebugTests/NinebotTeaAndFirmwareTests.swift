@@ -33,7 +33,8 @@ final class NinebotTeaAndFirmwareTests: XCTestCase {
     }
 
     func testBundledFirmwareCatalogVerificationAndZipFoundation() throws {
-        // Verify ALL descriptors across all 13 profiles against actual copied .bin files
+        // Verify ALL descriptors across all 15 profiles against actual copied .bin files
+        XCTAssertEqual(FirmwareProfile.allCases.count, 15)
         var verifiedCount = 0
         for profile in FirmwareProfile.allCases {
             for asset in FirmwareCatalog.disAssets(for: profile) + FirmwareCatalog.tftAssets(for: profile) {
@@ -47,7 +48,15 @@ final class NinebotTeaAndFirmwareTests: XCTestCase {
                 verifiedCount += 1
             }
         }
-        XCTAssertGreaterThanOrEqual(verifiedCount, 28)
+        XCTAssertGreaterThanOrEqual(verifiedCount, 33)
+
+        // Verify newly added 2.9.1 VZ MIX and MZ1 30 profiles
+        XCTAssertEqual(FirmwareCatalog.disAssets(for: .vzmix).count, 2)
+        XCTAssertTrue(FirmwareCatalog.disAssets(for: .vzmix).allSatisfy(\.isThirdParty))
+        XCTAssertTrue(FirmwareCatalog.tftAssets(for: .vzmix).isEmpty)
+        XCTAssertEqual(FirmwareCatalog.disAssets(for: .mz130).count, 2)
+        XCTAssertTrue(FirmwareCatalog.disAssets(for: .mz130).allSatisfy(\.isThirdParty))
+        XCTAssertTrue(FirmwareCatalog.tftAssets(for: .mz130).isEmpty)
 
         // Specifically check MZ3_30_TFT_v607_stock.bin ZIPFoundation entry count (8 ZIP entries, matching Fz330TftSelfTest)
         let v607Url = firmwareDir.appendingPathComponent("MZ3_30_TFT_v607_stock.bin")
@@ -56,13 +65,14 @@ final class NinebotTeaAndFirmwareTests: XCTestCase {
         XCTAssertTrue(v607Report.teaChecksumValid)
         XCTAssertEqual(v607Report.zipEntryCount, 8)
 
-        // Specifically check MZMIX2024 TFT Power Panel v17 RAW4TFT header (matching MzMixPowerPanelFirmwareSelfTest)
-        let v17Url = firmwareDir.appendingPathComponent("TFT_Z019CYX25E8C8297_v341_power_panel_v17_blueEncrypt.bin")
-        let v17Plain = try NinebotTea().decrypt(Data(contentsOf: v17Url))
-        XCTAssertEqual(v17Plain.count, 1_796_396)
-        XCTAssertEqual(String(bytes: v17Plain.prefix(8), encoding: .ascii), "RAW4TFT\0")
-        XCTAssertEqual(NinebotProtocol.uint32LE(v17Plain, at: 0x0C), 1_795_372)
-        XCTAssertEqual(NinebotProtocol.uint32LE(v17Plain, at: 0x18), 1024)
+        // Specifically check MZMIX2024 TFT Practical Menu v19.4 RAW4TFT header & plain SHA-256 (matching Android 2.9.1 MzMixPowerPanelFirmwareSelfTest)
+        let v19Url = firmwareDir.appendingPathComponent("TFT_Z019CYX25E8C8297_v341_practical_v19_4_blueEncrypt.bin")
+        let v19Plain = try NinebotTea().decrypt(Data(contentsOf: v19Url))
+        XCTAssertEqual(v19Plain.count, 1_812_780)
+        XCTAssertEqual(NinebotProtocol.sha256Hex(v19Plain), "2d309bb9da2840f04d4dc0052061ee9841e0c6a743020c1ae579f22d15d60ff9")
+        XCTAssertEqual(String(bytes: v19Plain.prefix(8), encoding: .ascii), "RAW4TFT\0")
+        XCTAssertEqual(NinebotProtocol.uint32LE(v19Plain, at: 0x0C), 1_811_756)
+        XCTAssertEqual(NinebotProtocol.uint32LE(v19Plain, at: 0x18), 1024)
     }
 
     func testCustomFirmwareValidationAndBlacklist() throws {

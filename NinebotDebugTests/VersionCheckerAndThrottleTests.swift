@@ -99,4 +99,27 @@ final class VersionCheckerAndThrottleTests: XCTestCase {
         XCTAssertEqual(PowerPeakProtocol.emptySnapshot().statusText, "等待取样")
         XCTAssertEqual(PowerPeakProtocol.emptySnapshot().percentText, "—")
     }
+
+    func testGlitchSplashTimelineKeyframesAndRecovery() {
+        XCTAssertEqual(GlitchSplashTimeline.durationMs, 2100.0)
+        XCTAssertEqual(GlitchSplashTimeline.intensity(at: 0.0), 0.0, accuracy: 1e-6)
+        XCTAssertEqual(GlitchSplashTimeline.intensity(at: 720.0 / 2100.0), 0.76, accuracy: 1e-5)
+        XCTAssertEqual(GlitchSplashTimeline.direction(at: 720.0 / 2100.0), 1.0, accuracy: 1e-5)
+        XCTAssertEqual(GlitchSplashTimeline.intensity(at: 920.0 / 2100.0), 1.0, accuracy: 1e-5)
+        XCTAssertEqual(GlitchSplashTimeline.direction(at: 920.0 / 2100.0), -1.0, accuracy: 1e-5)
+        XCTAssertEqual(GlitchSplashTimeline.intensity(at: 1110.0 / 2100.0), 0.48, accuracy: 1e-5)
+        XCTAssertEqual(GlitchSplashTimeline.direction(at: 1110.0 / 2100.0), 0.7, accuracy: 1e-5)
+        XCTAssertEqual(GlitchSplashTimeline.intensity(at: 1.0), 0.0, accuracy: 1e-6)
+
+        // Clamping out-of-range progress
+        XCTAssertEqual(GlitchSplashTimeline.intensity(at: -0.5), 0.0, accuracy: 1e-6)
+        XCTAssertEqual(GlitchSplashTimeline.intensity(at: 2.0), 0.0, accuracy: 1e-6)
+
+        // Recovery reveal (1280ms -> 1530ms) and progress fill (1280ms -> 2100ms)
+        XCTAssertEqual(GlitchSplashTimeline.recoveryReveal(at: 1200.0 / 2100.0), 0.0, accuracy: 1e-6)
+        XCTAssertGreaterThan(GlitchSplashTimeline.recoveryReveal(at: 1405.0 / 2100.0), 0.45)
+        XCTAssertEqual(GlitchSplashTimeline.recoveryReveal(at: 1530.0 / 2100.0), 1.0, accuracy: 1e-6)
+        XCTAssertEqual(GlitchSplashTimeline.recoveryFill(at: 1280.0 / 2100.0), 0.0, accuracy: 1e-6)
+        XCTAssertEqual(GlitchSplashTimeline.recoveryFill(at: 1.0), 1.0, accuracy: 1e-6)
+    }
 }

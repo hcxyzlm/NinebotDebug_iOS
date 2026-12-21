@@ -1,11 +1,15 @@
 import SwiftUI
 
-/// Faithfully restores Android `SplashActivity` + `StartupNoticeDialog` + release announcement + update check flow.
+/// Faithfully restores Android `SplashActivity` (v2.9.1 build 85) + `GlitchSplashView`
+/// + `StartupNoticeDialog` + release announcement + remote update check flow.
 struct SplashContainerView: View {
     @EnvironmentObject private var session: VehicleSessionViewModel
-    @State private var introVisible = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    @State private var introStartDate = Date()
+    @State private var introFinished = false
+    @State private var versionCheckFinished = false
     @State private var enteredMain = false
-    @State private var startupStatus = "正在检查版本"
     @State private var updateInfo: VersionChecker.UpdateInfo?
     @State private var activeNotice: StartupNotice?
     @State private var noticeUnlockAt: TimeInterval = 0
@@ -13,7 +17,8 @@ struct SplashContainerView: View {
     @State private var showReleaseAnnouncement = false
     @State private var showUpdateAlert = false
 
-    private static let currentVersionCode = 84
+    private static let currentVersionCode = 85
+    private static let currentVersionName = "2.9.1"
     private static let lastAnnouncedVersionKey = "release_announcement.last_announced_version"
 
     var body: some View {
@@ -33,24 +38,27 @@ struct SplashContainerView: View {
         }
         .background(AppTheme.bg.ignoresSafeArea())
         .task {
-            withAnimation(.easeOut(duration: 0.62)) {
-                introVisible = true
-            }
-            async let minDelay: Void = { try? await Task.sleep(nanoseconds: 680_000_000) }()
+            introStartDate = Date()
             async let remote = VersionChecker.fetch(currentVersionCode: Self.currentVersionCode)
-            let (_, fetched) = await (minDelay, remote)
+            if reduceMotion {
+                introFinished = true
+            } else {
+                try? await Task.sleep(nanoseconds: UInt64(GlitchSplashTimeline.durationSeconds * 1_000_000_000))
+                introFinished = true
+            }
+            let fetched = await remote
             updateInfo = fetched
-            startupStatus = ""
+            versionCheckFinished = true
             advanceStartupFlow()
         }
-        .alert("2.9.0 更新公告", isPresented: $showReleaseAnnouncement) {
+        .alert("\(Self.currentVersionName) 更新公告", isPresented: $showReleaseAnnouncement) {
             Button("知道了") {
                 UserDefaults.standard.set(Self.currentVersionCode, forKey: Self.lastAnnouncedVersionKey)
                 showReleaseAnnouncement = false
                 advanceStartupFlow()
             }
         } message: {
-            Text("回退 NZMIX 解速固件。")
+            Text("更新 MZMIX2024 菜单固件，TFT v19.4 需与 DIS v14 TFT R4 配套刷写。\n新增 VZ MIX 和 MZ1 30 第三方固件，以及九号调试故障风格开屏动画。")
         }
         .alert("有新版本可用", isPresented: $showUpdateAlert) {
             if let urlStr = updateInfo?.downloadUrl, let url = URL(string: urlStr), !urlStr.isEmpty {
@@ -69,49 +77,31 @@ struct SplashContainerView: View {
                 }
             }
         } message: {
-            Text("当前 2.9.0  →  \(updateInfo?.remoteVersionName ?? "")\n\n\(updateInfo?.releaseNotes ?? "")")
+            Text("当前 \(Self.currentVersionName)  →  \(updateInfo?.remoteVersionName ?? "")\n\n\(updateInfo?.releaseNotes ?? "")")
         }
     }
 
     private var splashBody: some View {
-        VStack {
-            Spacer()
-
-            VStack(spacing: 0) {
-                Image("AppIconEye")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 156, height: 156)
-                    .clipShape(RoundedRectangle(cornerRadius: 36, style: .continuous))
-                    .shadow(color: AppTheme.accent.opacity(0.18), radius: 28, y: 10)
-
-                Text("九号调试")
-                    .font(.system(size: 28, weight: .semibold))
-                    .foregroundColor(AppTheme.text)
-                    .padding(.top, 26)
-
-                Text("连接 · 调试 · 自定义")
-                    .font(.system(size: 13))
-                    .foregroundColor(AppTheme.muted)
-                    .padding(.top, 10)
+        ZStack(alignment: .bottom) {
+            if introFinished {
+                GlitchSplashView(progress: 1.0)
+                    .ignoresSafeArea()
+            } else {
+                TimelineView(.animation(minimumInterval: 1.0 / 60.0)) { timeline in
+                    let elapsed = timeline.date.timeIntervalSince(introStartDate)
+                    let fraction = GlitchSplashTimeline.clampedProgress(elapsed / GlitchSplashTimeline.durationSeconds)
+                    GlitchSplashView(progress: fraction)
+                        .ignoresSafeArea()
+                }
             }
-            .opacity(introVisible ? 1 : 0)
-            .offset(y: introVisible ? 0 : 12)
-            .padding(.bottom, 40)
 
-            Spacer()
-
-            VStack(spacing: 6) {
-                Text(startupStatus)
+            if introFinished && !versionCheckFinished {
+                Text("正在检查版本")
                     .font(.system(size: 12))
                     .foregroundColor(AppTheme.muted)
-                    .frame(height: 22)
-
-                Text("恶世科技")
-                    .font(.system(size: 11))
-                    .foregroundColor(AppTheme.muted.opacity(0.55))
+                    .padding(.bottom, 46)
+                    .transition(.opacity)
             }
-            .padding(.bottom, 30)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(AppTheme.bg.ignoresSafeArea())
@@ -192,6 +182,7 @@ struct SplashContainerView: View {
     }
 
     private func advanceStartupFlow() {
+        guard introFinished, versionCheckFinished, !enteredMain else { return }
         if let notice = updateInfo?.startupNotice, notice.enabled, activeNotice == nil {
             let shownKey = "startup_notice_seen_\(notice.identity)"
             if !UserDefaults.standard.bool(forKey: shownKey) {
@@ -215,7 +206,7 @@ struct SplashContainerView: View {
     }
 
     private func enterMain() {
-        withAnimation(.easeOut(duration: 0.25)) {
+        withAnimation(.easeOut(duration: 0.18)) {
             enteredMain = true
         }
     }

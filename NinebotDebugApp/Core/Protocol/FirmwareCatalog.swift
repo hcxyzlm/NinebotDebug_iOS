@@ -26,6 +26,8 @@ public enum FirmwareProfile: String, CaseIterable, Identifiable, Sendable {
     case cz90 = "Cz90"
     case nzmix = "NZMIX"
     case f90m = "F90M / 老款 FZMix"
+    case vzmix = "VZ MIX"
+    case mz130 = "MZ1 30"
 
     public var id: String { rawValue }
     public var supportsMzMixLighting: Bool { self == .mzmix2024 }
@@ -93,11 +95,11 @@ public enum FirmwareCatalog {
                 ),
                 FirmwareAssetDescriptor(
                     id: "mzmix2024-dis-lighting-v14",
-                    title: "写入独立灯效固件 v14",
-                    subtitle: "P 档 / 行车灯 / 功率爆闪 (1–10 Hz) + 25 显示开关",
-                    fileName: "DIS_v601_v4_Lighting_BLE_v14_Settings_blueEncrypt.bin",
+                    title: "DIS 菜单配套固件 v14 TFT R4",
+                    subtitle: "P 档 / 行车灯 / 功率爆闪 (1–10 Hz) · 配套 TFT v19.4 设置通讯",
+                    fileName: "DIS_v601_v4_Lighting_BLE_v14_Settings_TFT_R4_blueEncrypt.bin",
                     expectedSize: 392_968,
-                    expectedSha256: "17aa57aea3f6c1460d5287d249ea969ec3fc9bc8e2cbdb861e5659959077669a",
+                    expectedSha256: "77c36de59ecd2dcea6e660bf70fddbd4611982922536879fa5ba96feeff4fd5c",
                     targetBoard: .dis
                 ),
                 FirmwareAssetDescriptor(
@@ -400,6 +402,54 @@ public enum FirmwareCatalog {
                     isStockRecovery: true
                 )
             ]
+        case .vzmix:
+            return [
+                FirmwareAssetDescriptor(
+                    id: "vzmix-dis-speed",
+                    title: "解速固件 · v3.2.7",
+                    subtitle: "VZ MIX DIS v3.2.7 · 第三方用户上传（未实车验证）",
+                    fileName: "VZMIX_DIS_v3_2_7_speed.bin",
+                    expectedSize: 99_888,
+                    expectedSha256: "99d1da481d9b840d6dc93832f6f8b0e861500fe8c97161cdbf709e387fe23e62",
+                    targetBoard: .dis,
+                    isThirdParty: true
+                ),
+                FirmwareAssetDescriptor(
+                    id: "vzmix-dis-stock",
+                    title: "恢复原厂固件 · v3.2.7",
+                    subtitle: "VZ MIX DIS v3.2.7 原厂 · 第三方用户上传（未实车验证）",
+                    fileName: "VZMIX_DIS_v3_2_7_stock.bin",
+                    expectedSize: 99_888,
+                    expectedSha256: "c6fec3c61b19a26b4b8e0c13e858a9d1d9ef21780ac816309944a8869b08734c",
+                    targetBoard: .dis,
+                    isStockRecovery: true,
+                    isThirdParty: true
+                )
+            ]
+        case .mz130:
+            return [
+                FirmwareAssetDescriptor(
+                    id: "mz130-dis-speed-kw",
+                    title: "解速 + KW 固件 · v2.0.4",
+                    subtitle: "MZ1 30 DIS v2.0.4 · 第三方用户上传（未实车验证）",
+                    fileName: "MZ1_30_DIS_v2_0_4_speed_kw.bin",
+                    expectedSize: 367_104,
+                    expectedSha256: "af40988b50df9ca53ca9f7d3587661e673ca4394d25ab6a44b678f5dbd1028d5",
+                    targetBoard: .dis,
+                    isThirdParty: true
+                ),
+                FirmwareAssetDescriptor(
+                    id: "mz130-dis-stock",
+                    title: "恢复原厂固件 · v2.0.4",
+                    subtitle: "MZ1 30 DIS v2.0.4 原厂 · 第三方用户上传（未实车验证）",
+                    fileName: "MZ1_30_DIS_v2_0_4_stock.bin",
+                    expectedSize: 367_104,
+                    expectedSha256: "01f9ae9a0d97ad2ec249cd91a7e3d6f72966a82d85221165a961a26fa35de80b",
+                    targetBoard: .dis,
+                    isStockRecovery: true,
+                    isThirdParty: true
+                )
+            ]
         }
     }
 
@@ -419,12 +469,12 @@ public enum FirmwareCatalog {
         case .mzmix2024:
             return [
                 FirmwareAssetDescriptor(
-                    id: "mzmix2024-tft-power-v17",
-                    title: "TFT 电压·电流·功率面板 v17",
-                    subtitle: "MZMIX2024 TFT v341 扩展面板（实车未完全验证）",
-                    fileName: "TFT_Z019CYX25E8C8297_v341_power_panel_v17_blueEncrypt.bin",
-                    expectedSize: 1_796_400,
-                    expectedSha256: "5d0d1864988425474c3e712601915f7e7b07e0c43cdfce8267c58a31862a8310",
+                    id: "mzmix2024-tft-menu-v19-4",
+                    title: "菜单固件 v19.4",
+                    subtitle: "MZMIX2024 TFT v341 · 电压/电流/功率显示与车辆设置",
+                    fileName: "TFT_Z019CYX25E8C8297_v341_practical_v19_4_blueEncrypt.bin",
+                    expectedSize: 1_812_784,
+                    expectedSha256: "f18b363b4e31bec5e6acc3a830b90d7d8941900da47ac7914f30b1b695bedd76",
                     targetBoard: .tft
                 ),
                 FirmwareAssetDescriptor(
@@ -466,7 +516,7 @@ public enum FirmwareCatalog {
                     isStockRecovery: true
                 )
             ]
-        case .mmax2110P, .mmax110Mk2, .mzmix25, .f2z110Max, .cz90, .nzmix, .f90m:
+        case .mmax2110P, .mmax110Mk2, .mzmix25, .f2z110Max, .cz90, .nzmix, .f90m, .vzmix, .mz130:
             return []
         }
     }

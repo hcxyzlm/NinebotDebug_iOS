@@ -96,7 +96,7 @@ struct SettingsAndLogsView: View {
                                         Text("恶世科技")
                                             .font(.system(size: 13, weight: .semibold))
                                             .foregroundColor(AppTheme.text)
-                                        Text("九号调试 2.9.0 (Build 84)\n核心协议栈：Ninebot BLE/Wi-Fi · CoreBluetooth · NWConnection")
+                                        Text("九号调试 2.9.1 (Build 85)\n核心协议栈：Ninebot BLE/Wi-Fi · CoreBluetooth · NWConnection")
                                             .font(.system(size: 12))
                                             .foregroundColor(AppTheme.muted)
                                             .lineSpacing(4)

@@ -54,13 +54,13 @@ struct FirmwareView: View {
                     .padding(.top, 10)
                     .padding(.bottom, 12)
 
-                // Featured Card: MZMIX2024 Lighting v14
+                // Featured Card: MZMIX2024 DIS Menu Companion Firmware v14 TFT R4
                 if let lightingV14 = featuredLightingV14Asset {
                     AppCard(padding: EdgeInsets(top: 6, leading: 6, bottom: 6, trailing: 6)) {
                         OperationRowButton(
                             icon: "sparkles",
-                            title: "灯效固件 v14",
-                            subtitle: "P 档与行车灯 · 可调爆闪 · 25 km/h 显示开关",
+                            title: "DIS 菜单配套固件 v14 TFT R4",
+                            subtitle: "P 档与行车灯 · 可调爆闪 · 配套 TFT v19.4 设置通讯",
                             badgeText: "推荐",
                             badgeColor: AppTheme.accent,
                             isDisabled: !canFlash
@@ -78,10 +78,10 @@ struct FirmwareView: View {
                             if let disStock = stockDisAsset {
                                 OperationRowButton(
                                     icon: "memorychip",
-                                    title: "仪表控制器 DIS · 恢复原厂固件",
+                                    title: "仪表控制器 DIS · \(disStock.title)",
                                     subtitle: "\(disStock.subtitle) · \(formatSize(disStock.expectedSize))",
-                                    badgeText: "原厂",
-                                    badgeColor: .blue,
+                                    badgeText: disStock.isThirdParty ? "第三方上传" : "原厂",
+                                    badgeColor: disStock.isThirdParty ? .orange : .blue,
                                     isDisabled: !canFlash
                                 ) {
                                     session.requestBuiltInFlash(disStock, tftTransport: .ble)
@@ -139,6 +139,15 @@ struct FirmwareView: View {
                                         } else {
                                             session.requestBuiltInFlash(asset, tftTransport: .ble)
                                         }
+                                    }
+
+                                    if asset.id == "mzmix2024-tft-menu-v19-4" {
+                                        Text("需要配合刷写 DIS v14 TFT R4，否则无法与设置菜单通讯")
+                                            .font(.system(size: 12, weight: .medium))
+                                            .foregroundColor(AppTheme.accent)
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                            .padding(.horizontal, 16)
+                                            .padding(.bottom, 10)
                                     }
                                 }
                             }
